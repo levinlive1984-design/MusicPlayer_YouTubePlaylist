@@ -1,7 +1,7 @@
-# v1.2.0 REBUILD 驗收紀錄
-
-- Node.js：JavaScript 語法檢查通過，18/18 網址解析及儲存相關單元測試通過。
-- Chromium / Playwright：實際 DOM 與 CSS 渲染；320、390、768、1280px 寬度無水平溢位，影片區域至少 200×200px；桌面與手機截圖檢視。
-- 模擬 YouTube IFrame API：原先使用的播放清單網址完整傳入、3 首模擬曲目、上下首、指定曲目、暫停/播放、進度、音量、循環/隨機、收合/展開後 iframe 物件不變且模擬播放不中斷、儲存/重新讀取模擬 LocalStorage、內嵌模式、API 連線錯誤提示均通過。
-- 限制：執行環境阻擋 Chromium 網址導航且無法解析 YouTube 網域。瀏覽器測試將原始 HTML/CSS/JS 直接載入，使用模擬 YouTube API 與儲存。未驗證真實歌單可用性、音訊、真實連播、真實 LocalStorage 持久性或 GitHub Pages 線上部署。
-- 此版本是依過往 v1.1.1 功能紀錄重建，不是原始 ZIP 的精確還原；設計採深色介面，歌單收合時保留可見播放器，切換分頁時暫停。
+# v1.2.1 RESTORED — 驗收
+- 原始來源：TruckSimulator-main(9).zip / TruckSimulator-main/youtube-player/index.html。
+- 比對原始第一段完整 script：逐字相同。只增加獨立卡片樣式、預設開啟卡片與版本註解。
+- 原版引擎測試：3/3 通過，涵蓋 API 失敗後重試、逾時後恢復、快速切歌與失敗重試。
+- Chromium：199 首模擬歌單匯入、歌單與迷你播放器、下一首、暫停、繼續、關閉/開啟卡片時模擬播放狀態保持、搜尋、模擬儲存重新讀取、390×844 / 768×600 / 1115×644 / 1440×900 卡片邊界檢查皆通過，無 pageerror。
+- 已檢視桌面和手機畫面。縮圖為測試佔位圖、199 首為模擬資料，非真實歌單內容。
+- 限制：執行環境禁止網頁導覽，故直接注入 HTML 進行 Chromium 測試，替換外部 YouTube API 與 DB 儲存介面；未驗證真實 YouTube 音樂、實際 IndexedDB 或 GitHub Pages 線上部署。需上傳後實測。
